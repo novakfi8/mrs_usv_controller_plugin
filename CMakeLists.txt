@@ -101,6 +101,24 @@ target_link_libraries(MrsUsvControllerPlugin_PositionController
 
 target_compile_definitions(MrsUsvControllerPlugin_PositionController PRIVATE USE_ROS_TIMER=${USE_ROS_TIMER})
 
+## | ----------------- ROV Position Controller ---------------- |
+add_library(MrsUsvControllerPlugin_RovPositionController SHARED)
+
+target_sources(MrsUsvControllerPlugin_RovPositionController
+  PRIVATE
+    "src/rov_position_controller.cpp"
+)
+
+target_link_libraries(MrsUsvControllerPlugin_RovPositionController
+  PRIVATE
+    rclcpp::rclcpp
+    pluginlib::pluginlib
+    mrs_lib::mrs_lib
+    mrs_uav_managers::mrs_uav_managers
+    Eigen3::Eigen
+    ${mrs_msgs_TARGETS}
+)
+
 ## --------------------------------------------------------------
 ## |                       export plugins                       |
 ## --------------------------------------------------------------
@@ -118,6 +136,7 @@ install(
   TARGETS MrsUsvControllerPlugin_MrsUsvController
   TARGETS MrsUsvControllerPlugin_PositionController
   TARGETS MrsUsvControllerPlugin_PassthroughController
+  TARGETS MrsUsvControllerPlugin_RovPositionController
   EXPORT export_${PROJECT_NAME}
   ARCHIVE DESTINATION lib
   LIBRARY DESTINATION lib

@@ -1,0 +1,6 @@
+mrs_uav_controllers:
+
+  mrs_usv_controller_plugin:
+
+    rov_position_controller:
+      debug: False
